@@ -8,7 +8,10 @@
 
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 
-if not vim.loop.fs_stat(lazypath) then
+-- vim.uv is the modern replacement for vim.loop (Neovim 0.10+)
+local uv = vim.uv or vim.loop
+
+if not uv.fs_stat(lazypath) then
   vim.fn.system({
     "git", "clone",
     "--filter=blob:none",
@@ -21,19 +24,17 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({
-  -- Each file in lua/plugins/ returns a table of plugin specs
   { import = "plugins.colorscheme" },
   { import = "plugins.treesitter"  },
   { import = "plugins.lsp"         },
   { import = "plugins.nvim-tree"   },
   { import = "plugins.editor"      },
 }, {
-  -- lazy.nvim options
   checker = {
-    enabled = true,   -- auto-check for plugin updates
-    notify  = false,  -- don't notify on startup, check manually with :Lazy
+    enabled = true,
+    notify  = false,
   },
   change_detection = {
-    notify = false,   -- don't notify when config files change
+    notify = false,
   },
 })
