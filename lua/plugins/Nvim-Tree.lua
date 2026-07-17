@@ -15,7 +15,7 @@
 return {
   {
     "nvim-tree/nvim-tree.lua",
-    dependencies = { "nvim-tree/nvim-web-devicons" },  -- pretty file icons
+    dependencies = { "nvim-tree/nvim-web-devicons" },
     cmd           = { "NvimTreeToggle", "NvimTreeFocus", "NvimTreeRefresh" },
     config = function()
 
@@ -33,21 +33,21 @@ return {
         },
 
         renderer = {
-          group_empty       = true,     -- collapse single-child folders
-          highlight_git     = true,     -- color filenames by git status
-          full_name         = false,
+          group_empty   = true,
+          highlight_git = true,
+          full_name     = false,
           icons = {
             show = {
-              file        = true,
-              folder      = true,
+              file         = true,
+              folder       = true,
               folder_arrow = true,
-              git         = true,
+              git          = true,
             },
           },
         },
 
         filters = {
-          dotfiles = false,   -- show dotfiles (toggle with H inside the tree)
+          dotfiles = false,
           custom   = {
             ".git", "node_modules", ".cache", "__pycache__",
             "*.pyc", ".DS_Store",
@@ -56,45 +56,48 @@ return {
 
         git = {
           enable  = true,
-          ignore  = false,   -- show git-ignored files (dimmed)
+          ignore  = false,
           timeout = 400,
         },
 
         actions = {
           open_file = {
-            quit_on_open  = false,   -- keep tree open after opening a file
+            quit_on_open  = false,
             resize_window = false,
           },
         },
 
-        -- Auto-close the tree if it's the last window left
         on_attach = function(bufnr)
           local api = require("nvim-tree.api")
-
-          -- Load all default nvim-tree keymaps first
           api.config.mappings.default_on_attach(bufnr)
         end,
       })
 
-      -- Close Neovim automatically if nvim-tree is the last open window
+      -- Auto-quit Neovim if nvim-tree is the only window left
       vim.api.nvim_create_autocmd("QuitPre", {
         callback = function()
-          local tree_wins = {}
-          local floating_wins = {}
           local wins = vim.api.nvim_list_wins()
-          for _, w in ipairs(wins) do
-            local bufname = vim.api.nvim_buf_get_name(vim.api.nvim_win_get_buf(w))
-            if bufname:match("NvimTree_") ~= nil then
-              table.insert(tree_wins, w)
-            end
+
+          -- Filter out floating windows and nvim-tree windows
+          local real_wins = vim.tbl_filter(function(w)
+            -- skip floating windows
             if vim.api.nvim_win_get_config(w).relative ~= "" then
-              table.insert(floating_wins, w)
+              return false
             end
-          end
-          if #wins - #floating_wins - #tree_wins == 0 then
-            for _, w in ipairs(tree_wins) do
-              vim.api.nvim_win_close(w, true)
+            -- skip nvim-tree windows
+            local bufname = vim.api.nvim_buf_get_name(vim.api.nvim_win_get_buf(w))
+            if bufname:match("NvimTree_") then
+              return false
             end
+            return true
+          end, wins)
+
+          -- Only close nvim-tree if there are no real windows left
+          if #real_wins == 0 then
+            -- Use vim.schedule to avoid the E444 "last window" error
+            vim.schedule(function()
+              vim.cmd("NvimTreeClose")
+            end)
           end
         end,
       })

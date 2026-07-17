@@ -12,10 +12,10 @@ local opt = vim.opt
 -- =============================================================================
 
 opt.tabstop     = 4      -- A tab character looks like 4 spaces
-opt.shiftwidth  = 4      -- >> and << shift by 4 spaces
-opt.softtabstop = 4      -- Tab in insert mode inserts 4 spaces
+opt.shiftwidth  = 8      -- >> and << shift by 4 spaces
+opt.softtabstop = 8      -- Tab in insert mode inserts 4 spaces
 opt.expandtab   = true   -- Always insert spaces, never tab characters
-opt.smartindent = true   -- Auto-indent new lines based on syntax
+opt.smartindent = false   -- Auto-indent new lines based on syntax
 opt.autoindent  = true   -- Carry indent from previous line
 
 -- =============================================================================
@@ -23,7 +23,7 @@ opt.autoindent  = true   -- Carry indent from previous line
 -- =============================================================================
 
 opt.number         = true  -- Show absolute line number on the current line
-opt.relativenumber = true  -- Show relative numbers on all other lines
+opt.relativenumber = false  -- Show relative numbers on all other lines
 
 -- =============================================================================
 -- APPEARANCE
@@ -32,7 +32,7 @@ opt.relativenumber = true  -- Show relative numbers on all other lines
 opt.cursorline  = true   -- Highlight the line the cursor is on
 opt.signcolumn  = "yes"  -- Always show the sign column (prevents layout shifts)
 opt.colorcolumn = "80"   -- Subtle guide at 80 chars (remove if you find it noisy)
-opt.scrolloff   = 8      -- Keep 8 lines above/below cursor when scrolling
+opt.scrolloff   = 12      -- Keep 12 lines above/below cursor when scrolling
 opt.sidescrolloff = 8    -- Keep 8 columns left/right when side-scrolling
 opt.wrap        = false  -- Don't wrap long lines (horizontal scroll instead)
 opt.showmode    = false  -- Mode is already shown by statusline plugins
@@ -90,6 +90,7 @@ opt.backspace   = { "indent", "eol", "start" } -- Sensible backspace behavior
 -- Folding (manual by default; switch to "expr" if you add nvim-ufo or treesitter folds)
 opt.foldmethod = "manual"
 opt.foldenable = false   -- Start with all folds open
+opt.shadafile = "NONE"
 
 -- =============================================================================
 -- COLORS
